@@ -1,0 +1,53 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Fetching source code from GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Validate') {
+            steps {
+                echo 'Checking project files'
+                sh 'pwd'
+                sh 'ls -la'
+                sh 'test -f index.html'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Starting website build'
+                sh 'cat index.html'
+                echo 'Website build completed'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running basic validation tests'
+                sh 'grep -q "Hello" index.html'
+                echo 'All tests passed'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'PIPELINE SUCCESS!'
+        }
+
+        failure {
+            echo 'PIPELINE FAILED!'
+        }
+
+        always {
+            echo 'Pipeline execution finished'
+        }
+    }
+}
